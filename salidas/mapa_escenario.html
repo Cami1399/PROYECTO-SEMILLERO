@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6fb896d3c0788210a8d26d60931ef40f {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_6fb896d3c0788210a8d26d60931ef40f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6fb896d3c0788210a8d26d60931ef40f = L.map(
+                "map_6fb896d3c0788210a8d26d60931ef40f",
+                {
+                    center: [-0.2028999, -78.4910536],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_dc9a501e78be9639523a0c0af860162b = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_dc9a501e78be9639523a0c0af860162b.addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_529cfc086483d8ca9bb7825d48b16592 = L.polyline(
+                [[-0.2028979, -78.4910542], [-0.2021588, -78.491585], [-0.2014449, -78.4920922], [-0.2004142, -78.4927306]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_a44cc03abca1b63b2bdad92054d30723 = L.polyline(
+                [[-0.2004142, -78.4927306], [-0.1996187, -78.4924928], [-0.2002464, -78.4909987]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_562d8f009e51d5979349e37a80d0157e = L.polyline(
+                [[-0.2002464, -78.4909987], [-0.200167, -78.4909734], [-0.199547, -78.4924676], [-0.1989251, -78.4939675], [-0.1982038, -78.4957113], [-0.198116, -78.4959092], [-0.1980648, -78.4960413], [-0.1981342, -78.4960691], [-0.1983033, -78.4961402], [-0.1989222, -78.4964243], [-0.1997074, -78.4967589], [-0.2005636, -78.4971257], [-0.200738, -78.4972132], [-0.2012941, -78.4974531], [-0.2020793, -78.4977881], [-0.2021603, -78.4978223], [-0.203267, -78.4982949], [-0.2033249, -78.4981867]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_6b045543e1fa512c0afee8b3d098b63d = L.polyline(
+                [[-0.2033249, -78.4981867], [-0.2028602, -78.4979883], [-0.2023401, -78.4977556], [-0.2026817, -78.4971396], [-0.2030651, -78.4964532], [-0.2032968, -78.4955523], [-0.2037561, -78.4947689], [-0.2042243, -78.4939979], [-0.2033335, -78.4934538], [-0.2044311, -78.4926787], [-0.2054811, -78.4919874], [-0.20557, -78.4919239], [-0.2063595, -78.4914223], [-0.2067865, -78.492005], [-0.207594, -78.491475]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_0398418ac9c442ea263825a7fd1801bd = L.polyline(
+                [[-0.207594, -78.491475], [-0.2071647, -78.4908602], [-0.207123, -78.4908031], [-0.2064977, -78.4897352], [-0.2059362, -78.4888116], [-0.2053403, -78.4878564], [-0.2060937, -78.4873081], [-0.2061819, -78.4872527], [-0.2049581, -78.4853295], [-0.2044565, -78.4844293], [-0.2037475, -78.4830609], [-0.2038183, -78.4829144], [-0.2037755, -78.4827769], [-0.2035422, -78.4826691], [-0.2030047, -78.4818448], [-0.2026332, -78.48116], [-0.2026638, -78.4809945], [-0.2026021, -78.4809016], [-0.2024604, -78.4808612], [-0.2023295, -78.4809416], [-0.2022996, -78.4810775], [-0.202348, -78.4811752]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_5746ae3d5ce2c409e7779d75a14a16fc = L.polyline(
+                [[-0.202348, -78.4811752], [-0.2024823, -78.4812339], [-0.2029147, -78.4818982], [-0.2034073, -78.482799], [-0.203396, -78.4828581], [-0.2034286, -78.4830268], [-0.2034593, -78.4830514], [-0.2030664, -78.4839917], [-0.2026704, -78.4849298], [-0.2021038, -78.4863311], [-0.2020505, -78.4864577], [-0.2018093, -78.4870052], [-0.2013705, -78.4880772], [-0.2010793, -78.4887734], [-0.2011665, -78.4888119], [-0.2018278, -78.4893041], [-0.2013173, -78.4905055], [-0.2009916, -78.4912969], [-0.2011659, -78.4915759], [-0.2014449, -78.4920922], [-0.2016826, -78.4925202], [-0.2019438, -78.4929746], [-0.2025285, -78.4940006]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_cb54e23af7a9485a116515844b887ecd = L.polyline(
+                [[-0.2025285, -78.4940006], [-0.2033335, -78.4934538], [-0.2031702, -78.4931908], [-0.2027027, -78.4924412], [-0.2024233, -78.4919981], [-0.2021588, -78.491585], [-0.2018591, -78.4910885], [-0.2015512, -78.4905902], [-0.2013173, -78.4905055], [-0.2005772, -78.4902112], [-0.2004881, -78.4901737], [-0.199717, -78.4898563], [-0.1989454, -78.4895401], [-0.1981426, -78.4892083], [-0.1975274, -78.4889553], [-0.1977279, -78.4882096]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_0ffd14a80424827684d7bde40a5ee527 = L.polyline(
+                [[-0.1977279, -78.4882096], [-0.1979291, -78.4874623], [-0.1981402, -78.4866757], [-0.1980716, -78.4864874], [-0.1979064, -78.4860955], [-0.1969462, -78.4850205], [-0.1963302, -78.484589], [-0.1957612, -78.4841736], [-0.1956402, -78.484086], [-0.1950441, -78.4836558], [-0.1937114, -78.4829683], [-0.1921869, -78.4823263], [-0.1919465, -78.4822294], [-0.1921328, -78.481766], [-0.1922849, -78.4813691], [-0.1923412, -78.4812805], [-0.1914583, -78.4809295], [-0.1912525, -78.4808524], [-0.1905368, -78.4809402], [-0.1900741, -78.4808885], [-0.1887888, -78.4803088], [-0.1874095, -78.4796478], [-0.1872615, -78.4795967], [-0.1869239, -78.4794813], [-0.1867438, -78.4794261], [-0.1868714, -78.479608]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_3092294e89574527b64f2d247ffc7a3f = L.polyline(
+                [[-0.1868714, -78.479608], [-0.1870583, -78.4796752], [-0.1869239, -78.4794813], [-0.1867438, -78.4794261], [-0.186431, -78.4793641], [-0.1856763, -78.4792081], [-0.1835319, -78.4788548], [-0.1828304, -78.4787621], [-0.1822336, -78.4786752], [-0.1821277, -78.4786591], [-0.1820074, -78.4787835], [-0.1817404, -78.4802095], [-0.1817247, -78.480295], [-0.1818145, -78.4803097], [-0.1818299, -78.4802248]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var poly_line_a580e56e9d2336387fb1e0d580a06667 = L.polyline(
+                [[-0.1818299, -78.4802248], [-0.1817404, -78.4802095], [-0.1817247, -78.480295], [-0.1815786, -78.4810858], [-0.1814514, -78.4817742], [-0.1796516, -78.4814563], [-0.179452, -78.4814184], [-0.1771766, -78.4810051], [-0.1768358, -78.4809463]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var marker_0e2334951d98e8cec90b9c9228a40166 = L.marker(
+                [-0.2028999, -78.4910536],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var icon_22830f1f42cee5717470e444571a7e4b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_0e2334951d98e8cec90b9c9228a40166.bindTooltip(
+                `<div>
+                     Partida: Plaza Foch
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0e2334951d98e8cec90b9c9228a40166.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0e2334951d98e8cec90b9c9228a40166.setIcon(icon_22830f1f42cee5717470e444571a7e4b);
+            
+    
+            var marker_6c7d08b56401e0395282e836af4c9b0a = L.marker(
+                [-0.200654, -78.492491],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_b63556ed71dbe409510f5b24c1177e1a = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#1d4ed8;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e1\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_594b4dc043a3513f7484bd12efc6a95e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c622db924e526469847cee13da2d9e9f = $(`<div id="html_c622db924e526469847cee13da2d9e9f" style="width: 100.0%; height: 100.0%;">1. R1<br>Los Motes De La Cordero (RA-2041)<br><a href='https://www.google.com/maps?q=-0.200654,-78.492491' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_594b4dc043a3513f7484bd12efc6a95e.setContent(html_c622db924e526469847cee13da2d9e9f);
+            
+        
+
+        marker_6c7d08b56401e0395282e836af4c9b0a.bindPopup(popup_594b4dc043a3513f7484bd12efc6a95e)
+        ;
+
+        
+    
+    
+            marker_6c7d08b56401e0395282e836af4c9b0a.bindTooltip(
+                `<div>
+                     1. R1 Los Motes De La Cordero (RA-2041)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6c7d08b56401e0395282e836af4c9b0a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6c7d08b56401e0395282e836af4c9b0a.setIcon(div_icon_b63556ed71dbe409510f5b24c1177e1a);
+            
+    
+            var marker_31cbf3cd20ee2dff2bbb9e9ca152b4ff = L.marker(
+                [-0.2002464, -78.4909987],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_0ea3b461971eb0ed8ca2ec1890769fbc = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#15803d;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e2\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_dd16c5537bbbb25396ef799eddf93d91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aae041f33b06b4f9b8f75a0a7cec2164 = $(`<div id="html_aae041f33b06b4f9b8f75a0a7cec2164" style="width: 100.0%; height: 100.0%;">2. E1<br>Av. Amazonas y Av. Colón (RA-2041)<br><a href='https://www.google.com/maps?q=-0.200246,-78.490999' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_dd16c5537bbbb25396ef799eddf93d91.setContent(html_aae041f33b06b4f9b8f75a0a7cec2164);
+            
+        
+
+        marker_31cbf3cd20ee2dff2bbb9e9ca152b4ff.bindPopup(popup_dd16c5537bbbb25396ef799eddf93d91)
+        ;
+
+        
+    
+    
+            marker_31cbf3cd20ee2dff2bbb9e9ca152b4ff.bindTooltip(
+                `<div>
+                     2. E1 Av. Amazonas y Av. Colón (RA-2041)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_31cbf3cd20ee2dff2bbb9e9ca152b4ff.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_31cbf3cd20ee2dff2bbb9e9ca152b4ff.setIcon(div_icon_0ea3b461971eb0ed8ca2ec1890769fbc);
+            
+    
+            var marker_1412cb3fc3ddad7ef725f8e1b2fbed56 = L.marker(
+                [-0.204025, -78.498139],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_ebdb79d6bdf0928ff1124ad3d19681f6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#1d4ed8;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e3\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_5c92c7dfa1184754883af9a9a894d83b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f4f302d0876bfbda6738c0f2359ead7 = $(`<div id="html_8f4f302d0876bfbda6738c0f2359ead7" style="width: 100.0%; height: 100.0%;">3. R5<br>Los Ceviches De La 10 (RA-2045)<br><a href='https://www.google.com/maps?q=-0.204025,-78.498139' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_5c92c7dfa1184754883af9a9a894d83b.setContent(html_8f4f302d0876bfbda6738c0f2359ead7);
+            
+        
+
+        marker_1412cb3fc3ddad7ef725f8e1b2fbed56.bindPopup(popup_5c92c7dfa1184754883af9a9a894d83b)
+        ;
+
+        
+    
+    
+            marker_1412cb3fc3ddad7ef725f8e1b2fbed56.bindTooltip(
+                `<div>
+                     3. R5 Los Ceviches De La 10 (RA-2045)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1412cb3fc3ddad7ef725f8e1b2fbed56.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1412cb3fc3ddad7ef725f8e1b2fbed56.setIcon(div_icon_ebdb79d6bdf0928ff1124ad3d19681f6);
+            
+    
+            var marker_c636cf8504f04bb8cf2d86755e84495e = L.marker(
+                [-0.207944, -78.491485],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_0320f001dfebd142fca2ea21d88a5bb3 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#1d4ed8;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e4\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_5f9582abc4c15e12c8f46611237f8148 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6082df828e38d5ddec07f3a85ef824aa = $(`<div id="html_6082df828e38d5ddec07f3a85ef824aa" style="width: 100.0%; height: 100.0%;">4. R2<br>Pizza Planet (RA-2042)<br><a href='https://www.google.com/maps?q=-0.207944,-78.491485' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_5f9582abc4c15e12c8f46611237f8148.setContent(html_6082df828e38d5ddec07f3a85ef824aa);
+            
+        
+
+        marker_c636cf8504f04bb8cf2d86755e84495e.bindPopup(popup_5f9582abc4c15e12c8f46611237f8148)
+        ;
+
+        
+    
+    
+            marker_c636cf8504f04bb8cf2d86755e84495e.bindTooltip(
+                `<div>
+                     4. R2 Pizza Planet (RA-2042)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c636cf8504f04bb8cf2d86755e84495e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c636cf8504f04bb8cf2d86755e84495e.setIcon(div_icon_0320f001dfebd142fca2ea21d88a5bb3);
+            
+    
+            var marker_a092ac52c05c8ffe4a227bb2700eea20 = L.marker(
+                [-0.202348, -78.4811752],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_da9c82a03a5f027bdd1b80580a06723e = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#15803d;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e5\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_0a0c0b0fb242a5df233f5bfbfadd5cc1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_71371f8528ffc6daf6d4f4dec83a85f0 = $(`<div id="html_71371f8528ffc6daf6d4f4dec83a85f0" style="width: 100.0%; height: 100.0%;">5. E5<br>Av. Orellana y Av. 12 de Octubre (RA-2045)<br><a href='https://www.google.com/maps?q=-0.202348,-78.481175' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_0a0c0b0fb242a5df233f5bfbfadd5cc1.setContent(html_71371f8528ffc6daf6d4f4dec83a85f0);
+            
+        
+
+        marker_a092ac52c05c8ffe4a227bb2700eea20.bindPopup(popup_0a0c0b0fb242a5df233f5bfbfadd5cc1)
+        ;
+
+        
+    
+    
+            marker_a092ac52c05c8ffe4a227bb2700eea20.bindTooltip(
+                `<div>
+                     5. E5 Av. Orellana y Av. 12 de Octubre (RA-2045)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a092ac52c05c8ffe4a227bb2700eea20.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a092ac52c05c8ffe4a227bb2700eea20.setIcon(div_icon_da9c82a03a5f027bdd1b80580a06723e);
+            
+    
+            var marker_da9e40655ed8a3c2901c0b509ed13a35 = L.marker(
+                [-0.202216, -78.494401],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_8734c0383af9d14bd321fe85a50eaec6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#1d4ed8;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e6\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_a147b402666d5283f2608a5af533db7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3544ceb999336fa870b96cfdbb1c4625 = $(`<div id="html_3544ceb999336fa870b96cfdbb1c4625" style="width: 100.0%; height: 100.0%;">6. R4<br>El Hornero (RA-2044)<br><a href='https://www.google.com/maps?q=-0.202216,-78.494401' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_a147b402666d5283f2608a5af533db7d.setContent(html_3544ceb999336fa870b96cfdbb1c4625);
+            
+        
+
+        marker_da9e40655ed8a3c2901c0b509ed13a35.bindPopup(popup_a147b402666d5283f2608a5af533db7d)
+        ;
+
+        
+    
+    
+            marker_da9e40655ed8a3c2901c0b509ed13a35.bindTooltip(
+                `<div>
+                     6. R4 El Hornero (RA-2044)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_da9e40655ed8a3c2901c0b509ed13a35.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_da9e40655ed8a3c2901c0b509ed13a35.setIcon(div_icon_8734c0383af9d14bd321fe85a50eaec6);
+            
+    
+            var marker_e26dc1794651ce09a7e330e6ff84a5a6 = L.marker(
+                [-0.197866, -78.488435],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_dc4781c52a073ab3d484301680802f2e = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#1d4ed8;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e7\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_378b2e9398db4362519e7d337c8f6de8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eaf35c566d0c818b2799fb9e96ce885c = $(`<div id="html_eaf35c566d0c818b2799fb9e96ce885c" style="width: 100.0%; height: 100.0%;">7. R3<br>Crepes & Waffles (RA-2043)<br><a href='https://www.google.com/maps?q=-0.197866,-78.488435' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_378b2e9398db4362519e7d337c8f6de8.setContent(html_eaf35c566d0c818b2799fb9e96ce885c);
+            
+        
+
+        marker_e26dc1794651ce09a7e330e6ff84a5a6.bindPopup(popup_378b2e9398db4362519e7d337c8f6de8)
+        ;
+
+        
+    
+    
+            marker_e26dc1794651ce09a7e330e6ff84a5a6.bindTooltip(
+                `<div>
+                     7. R3 Crepes & Waffles (RA-2043)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e26dc1794651ce09a7e330e6ff84a5a6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e26dc1794651ce09a7e330e6ff84a5a6.setIcon(div_icon_dc4781c52a073ab3d484301680802f2e);
+            
+    
+            var marker_cfc059c9583dc48bf8190719861180c3 = L.marker(
+                [-0.1868714, -78.479608],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_bc90775c494b4563f17943606cac4cd4 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#15803d;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e8\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_b91d1ed8898042349184c9861d3694de = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28a73e0bd06904a217d647c06077c619 = $(`<div id="html_28a73e0bd06904a217d647c06077c619" style="width: 100.0%; height: 100.0%;">8. E2<br>Av. 6 de Diciembre y Av. Eloy Alfaro (RA-2042)<br><a href='https://www.google.com/maps?q=-0.186871,-78.479608' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_b91d1ed8898042349184c9861d3694de.setContent(html_28a73e0bd06904a217d647c06077c619);
+            
+        
+
+        marker_cfc059c9583dc48bf8190719861180c3.bindPopup(popup_b91d1ed8898042349184c9861d3694de)
+        ;
+
+        
+    
+    
+            marker_cfc059c9583dc48bf8190719861180c3.bindTooltip(
+                `<div>
+                     8. E2 Av. 6 de Diciembre y Av. Eloy Alfaro (RA-2042)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cfc059c9583dc48bf8190719861180c3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cfc059c9583dc48bf8190719861180c3.setIcon(div_icon_bc90775c494b4563f17943606cac4cd4);
+            
+    
+            var marker_889d84c220ac1a861ffb441888a47956 = L.marker(
+                [-0.1818299, -78.4802248],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_9c708d24a1f0bc9d51f13abd6afa607e = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#15803d;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e9\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_c5a8782589059760262e67e54cc1f6b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4029824159df7e521ce8c7657b8e5ac8 = $(`<div id="html_4029824159df7e521ce8c7657b8e5ac8" style="width: 100.0%; height: 100.0%;">9. E3<br>Av. República de El Salvador y Portugal (RA-2043)<br><a href='https://www.google.com/maps?q=-0.181830,-78.480225' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_c5a8782589059760262e67e54cc1f6b6.setContent(html_4029824159df7e521ce8c7657b8e5ac8);
+            
+        
+
+        marker_889d84c220ac1a861ffb441888a47956.bindPopup(popup_c5a8782589059760262e67e54cc1f6b6)
+        ;
+
+        
+    
+    
+            marker_889d84c220ac1a861ffb441888a47956.bindTooltip(
+                `<div>
+                     9. E3 Av. República de El Salvador y Portugal (RA-2043)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_889d84c220ac1a861ffb441888a47956.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_889d84c220ac1a861ffb441888a47956.setIcon(div_icon_9c708d24a1f0bc9d51f13abd6afa607e);
+            
+    
+            var marker_805615a88e10300c8bfad6f30c633d05 = L.marker(
+                [-0.1768358, -78.4809463],
+                {
+}
+            ).addTo(map_6fb896d3c0788210a8d26d60931ef40f);
+        
+    
+            var div_icon_8c9292bb22806001369057648d433525 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#15803d;color:white;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold\u0027\u003e10\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_d989c3b20e3961c95a25880ea9b445d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dbeca556f5709aa9ae077c0b0316784d = $(`<div id="html_dbeca556f5709aa9ae077c0b0316784d" style="width: 100.0%; height: 100.0%;">10. E4<br>Av. Shyris y Naciones Unidas (RA-2044)<br><a href='https://www.google.com/maps?q=-0.176836,-78.480946' target='_blank'>Abrir en Google Maps</a></div>`)[0];
+                popup_d989c3b20e3961c95a25880ea9b445d2.setContent(html_dbeca556f5709aa9ae077c0b0316784d);
+            
+        
+
+        marker_805615a88e10300c8bfad6f30c633d05.bindPopup(popup_d989c3b20e3961c95a25880ea9b445d2)
+        ;
+
+        
+    
+    
+            marker_805615a88e10300c8bfad6f30c633d05.bindTooltip(
+                `<div>
+                     10. E4 Av. Shyris y Naciones Unidas (RA-2044)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_805615a88e10300c8bfad6f30c633d05.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_805615a88e10300c8bfad6f30c633d05.setIcon(div_icon_8c9292bb22806001369057648d433525);
+            
+</script>
+</html>

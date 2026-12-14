@@ -1,0 +1,43 @@
+FICHAS DE LUGARES: DIRECCIONES DE ENTREGA (documento agregado por el equipo)
+Fuente de las coordenadas: cruce de calles en datos_mapa/grafo_rapiandes_drive.graphml.
+Formato: una ficha por direccion, separadas por "---".
+---
+ID: DIR-001
+Nombre: Av. Amazonas y Av. Colón
+Tipo: direccion de entrega
+Calles: Amazonas y Colón
+Parroquia: Mariscal Sucre
+LATITUD: -0.200246
+LONGITUD: -78.490999
+---
+ID: DIR-002
+Nombre: Av. 6 de Diciembre y Av. Eloy Alfaro
+Tipo: direccion de entrega
+Calles: 6 de Diciembre y Eloy Alfaro
+Parroquia: Iñaquito
+LATITUD: -0.186871
+LONGITUD: -78.479608
+---
+ID: DIR-003
+Nombre: Av. República de El Salvador y Portugal
+Tipo: direccion de entrega
+Calles: República de El Salvador y Portugal
+Parroquia: Iñaquito
+LATITUD: -0.181830
+LONGITUD: -78.480225
+---
+ID: DIR-004
+Nombre: Av. Shyris y Naciones Unidas
+Tipo: direccion de entrega
+Calles: Shyris y Naciones Unidas
+Parroquia: Iñaquito
+LATITUD: -0.176836
+LONGITUD: -78.480946
+---
+ID: DIR-005
+Nombre: Av. Orellana y Av. 12 de Octubre
+Tipo: direccion de entrega
+Calles: Orellana y 12 de Octubre
+Parroquia: Iñaquito
+LATITUD: -0.202348
+LONGITUD: -78.481175

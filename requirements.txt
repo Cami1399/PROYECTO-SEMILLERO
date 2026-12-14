@@ -1,0 +1,27 @@
+# Versiones con las que se probó el proyecto (Python 3.12)
+
+# LLM, agentes y RAG
+langchain==1.5.2
+langchain-core==1.9.2
+langchain-google-genai==4.5.4
+langchain-chroma==1.2.0
+langgraph==1.2.25
+chromadb==1.5.9
+pydantic==2.14.3
+python-dotenv==1.2.4
+
+# Mapa y rutas
+osmnx==2.2.0
+networkx==3.7
+folium==1.0.0
+ortools==9.15.6755
+
+# Notebook y mini-app
+pandas==3.1.2
+pillow==13.0.0
+ipywidgets==8.1.9
+ipython==9.18.1
+
+# Observabilidad (bonus)
+arize-phoenix==23.0.0
+openinference-instrumentation-langchain==0.1.93

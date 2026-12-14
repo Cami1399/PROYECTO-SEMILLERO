@@ -1,0 +1,10 @@
+# Clave de la API (nunca se sube)
+.env
+
+# Cache de OSMnx (respuestas de internet guardadas al ejecutar)
+cache/
+
+# Python y Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
