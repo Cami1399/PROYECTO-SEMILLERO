@@ -227,4 +227,4 @@ El primer mensaje conserva las tildes de los nombres de las calles, tal como lo 
 
 ## Video
 
-Enlace: *pendiente.*
+Video del proyecto (maximo 10 minutos): [carpeta en Google Drive](https://drive.google.com/drive/folders/1orMYDFqw34-OBs1lCRQ6GgOIRG7p7RM-?usp=sharing)
